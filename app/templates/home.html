@@ -1,0 +1,1122 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="relative h-[60vh] md:h-[74vh] flex items-center justify-center text-center text-white overflow-hidden">
+
+    <!-- VIDEO BACKGROUND -->
+    <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+        <source src="{{ banner.video.url }}" type="video/mp4" loading="lazy">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-black/20"></div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 max-w-4xl px-6">
+
+        <h1 data-aos="zoom-in" class="text-3xl md:text-4xl font-bold mb-6 uppercase shine-text">
+            One Vision. Unlimited Destinations.
+        </h1>
+
+        <style>
+            .shine-text {
+                background: linear-gradient(110deg,
+                        #ffffff 40%,
+                        #ec4899 50%,
+                        #ffffff 60%);
+                background-size: 200% auto;
+
+                color: transparent;
+                background-clip: text;
+                -webkit-background-clip: text;
+
+                animation: textShine 3s linear infinite;
+            }
+
+            @keyframes textShine {
+                0% {
+                    background-position: -200% center;
+                }
+
+                100% {
+                    background-position: 200% center;
+                }
+            }
+        </style>
+
+        <p data-aos="zoom-in" data-aos-delay="200" class="text-md md:text-lg text-gray-200 mb-8">
+            your dream our mission
+        </p>
+
+        <a href="{% url 'Study_in_abroad' %}" data-aos="fade-up" data-aos-delay="300"
+            class="bg-primary hover:bg-secondary transition px-8 py-2 rounded-xl text-lg">
+            Explore
+        </a>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="py-6 bg-primary text-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid md:grid-cols-4 grid-cols-2 gap-10 text-center">
+
+            <!-- Students Placed -->
+
+            <div>
+
+                <i class="fa-solid fa-user-graduate text-4xl mb-4"></i>
+
+                <h2 class="text-2xl font-bold counter" data-target="1500">0</h2>
+
+                <p class="mt-2 text-blue-100">Students Placed</p>
+
+            </div>
+
+
+            <!-- Universities -->
+
+            <div>
+
+                <i class="fa-solid fa-school text-4xl mb-4"></i>
+
+                <h2 class="text-2xl font-bold counter" data-target="120">0</h2>
+
+                <p class="mt-2 text-blue-100">Partner Universities</p>
+
+            </div>
+
+
+            <!-- Countries -->
+
+            <div>
+
+                <i class="fa-solid fa-globe text-4xl mb-4"></i>
+
+                <h2 class="text-2xl font-bold counter" data-target="25">0</h2>
+
+                <p class="mt-2 text-blue-100">Countries</p>
+
+            </div>
+
+
+            <!-- Success Rate -->
+
+            <div>
+
+                <i class="fa-solid fa-award text-4xl mb-4"></i>
+
+                <h2 class="text-2xl font-bold counter" data-target="98">0</h2>
+
+                <p class="mt-2 text-blue-100">Visa Success %</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    const counters = document.querySelectorAll('.counter');
+
+    const speed = 200;
+
+    const startCounter = (counter) => {
+
+        const target = +counter.getAttribute('data-target');
+
+        let count = 0;
+
+        const updateCount = () => {
+
+            const increment = target / speed;
+
+            if (count < target) {
+
+                count += increment;
+
+                counter.innerText = Math.ceil(count);
+
+                setTimeout(updateCount, 10);
+
+            } else {
+
+                counter.innerText = target + "+";
+
+            }
+
+        }
+
+        updateCount();
+
+    }
+
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                startCounter(entry.target);
+
+                observer.unobserve(entry.target);
+
+            }
+
+        })
+
+    }, { threshold: 0.5 });
+
+
+    counters.forEach(counter => {
+
+        observer.observe(counter);
+
+    });
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+{% load static %}
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-6xl mx-auto px-6">
+
+        <h2 class="text-2xl md:text-3xl font-semibold text-center text-primary mb-12 uppercase" data-aos="fade-up">
+            Explore Study Opportunities
+        </h2>
+
+
+        <div class="grid md:grid-cols-2 gap-10">
+
+
+
+
+
+            <!-- Study Abroad -->
+
+            <a href="{% url 'Study_in_abroad' %}" data-aos="flip-left"
+                class="relative group h-[460px] rounded-xl overflow-hidden shadow-lg">
+
+                <img src="https://hips.hearstapps.com/hmg-prod/images/paris-skyline-with-eiffel-tower-on-a-sunny-day-wide-royalty-free-image-1722542465.jpg"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                <div class="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition"></div>
+
+                <div class="relative h-full flex flex-col justify-end p-8 text-white">
+
+                    <h3 class="text-2xl md:text-3xl font-semibold mb-2 uppercase">
+                        Study Abroad
+                    </h3>
+
+                    <p class="text-sm text-gray-200 mb-4">
+                        Explore international universities and build
+                        a successful global career through quality education.
+                    </p>
+
+
+
+                </div>
+
+            </a>
+
+
+            <a href="{% url 'Study_in_india' %}" data-aos="flip-right"
+                class="relative group h-[460px] rounded-xl overflow-hidden shadow-lg">
+
+                <img src="https://media.istockphoto.com/id/1146517111/photo/taj-mahal-mausoleum-in-agra.jpg?s=612x612&w=0&k=20&c=vcIjhwUrNyjoKbGbAQ5sOcEzDUgOfCsm9ySmJ8gNeRk="
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+
+                <div class="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition"></div>
+
+                <div class="relative h-full flex flex-col justify-end p-8 text-white">
+
+                    <h3 class="text-2xl md:text-3xl font-semibold mb-2 uppercase">
+                        Study in India
+                    </h3>
+
+                    <p class="text-sm text-gray-200 mb-4">
+                        Discover world-class universities, affordable education,
+                        and a vibrant cultural experience in India.
+                    </p>
+
+
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="relative h-[300px] bg-fixed bg-center bg-cover"
+    style="background-image: url('https://bucket-neosite.s3.ap-south-1.amazonaws.com/b890fb30-7621-4cea-926a-b5ad5d6ea5ef/website/common/focus-coaching-classes-nashik-3.jpg');">
+
+</section>
+
+
+
+
+
+
+<section class="py-24 bg-gradient-to-br from-gray-900 via-gray-800 to-black relative overflow-hidden">
+
+    <!-- subtle glow -->
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top,_#3b82f6,_transparent_60%)]"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 text-center">
+
+        <!-- Heading -->
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
+            Our Services
+        </h2>
+
+        <p class="text-gray-300 max-w-2xl mx-auto mb-16">
+            We provide complete guidance and support for students aiming to study in India and abroad.
+        </p>
+
+        <!-- SERVICES GRID -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card 1 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-university text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    University & Course Selection
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Expert guidance to choose the right university and course based on your goals.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-file-signature text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Admission Application Assistance
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Complete support in preparing and submitting university applications.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-passport text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Student Visa Processing Support
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    End-to-end visa guidance to ensure a smooth and successful approval process.
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-plane-departure text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Pre-Departure Orientation
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Guidance on travel, accommodation, and settling into your new destination.
+                </p>
+            </div>
+
+            <!-- Card 5 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-user-tie text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Career Counselling
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Professional advice to align your education with long-term career goals.
+                </p>
+            </div>
+
+            <!-- Card 6 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-map-location-dot text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Study in India Admission Guidance
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Assistance with admissions to top institutions across India.
+                </p>
+            </div>
+
+            <!-- Card 7 -->
+            <div
+                class="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-primary hover:bg-white/10 transition duration-300 group">
+                <div
+                    class="w-14 h-14 mx-auto mb-5 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition">
+                    <i class="fa-solid fa-comments text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-2">
+                    Interview Preparation
+                </h3>
+                <p class="text-gray-400 text-sm">
+                    Mock interviews and training to boost your confidence and success rate.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- STUDY ABROAD PARTITION -->
+
+<section class="py-20">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+
+        <div data-aos="fade-right">
+
+            <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4">
+
+                Study Abroad
+
+            </h2>
+
+            <p class="text-xl font-semibold mb-6">
+
+                “Let your ambitions rise beyond boundaries and transform into global success.”
+
+            </p>
+
+            <p class="text-gray-600 leading-relaxed text-justify">
+
+                Expand your horizons with an international education designed to shape global
+                leaders. Discover new cultures, gain globally respected qualifications,
+                and build a career without boundaries.
+
+                Experience innovative teaching, advanced research opportunities,
+                and a truly international network that prepares you for success anywhere in the world.
+
+                Start your global chapter today.
+
+            </p>
+
+            <a href="{% url 'Study_in_abroad' %}"
+                class="inline-block mt-6 bg-primary text-white px-6 py-3 rounded-lg hover:bg-secondary transition">
+
+                Explore Abroad
+
+            </a>
+
+        </div>
+
+
+        <div data-aos="fade-left">
+
+            <img src="https://media.istockphoto.com/id/1430153563/photo/big-ben-with-bridge-over-thames-and-flag-of-england-against-blue-sky-in-london-england-uk.jpg?s=612x612&w=0&k=20&c=ytP9xfJV7h8Mc4oBADkLj6whBTZOrWA9Krc-7VRR6Dw="
+                class="rounded-xl shadow-lg">
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+<!-- TWO PARTITION SECTION -->
+
+<section class="py-20 bg-light">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+
+        <!-- STUDY IN INDIA -->
+
+        <div data-aos="fade-right">
+
+            <img src="https://media.istockphoto.com/id/530741074/photo/red-fort-lal-qila-with-indian-flag-delhi-india.jpg?s=612x612&w=0&k=20&c=7BTI-dgQNPPTq2yARrwIBf2yIqO4PUPX1EJY5ITIyoM="
+                class="rounded-xl shadow-lg">
+
+        </div>
+
+
+        <div data-aos="fade-left">
+
+            <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4">
+
+                Study in India
+
+            </h2>
+
+            <p class="text-xl font-semibold mb-6">
+
+                “One vision. Unlimited destinations. Infinite opportunities”
+
+            </p>
+
+            <p class="text-gray-600 leading-relaxed text-justify">
+
+                Step into a future shaped by excellence. Gain access to world-class education,
+                experience a vibrant and diverse culture, and explore limitless academic and
+                career opportunities in one of the world's fastest-growing economies.
+
+                Your global journey starts here.
+
+            </p>
+
+            <a href="{% url 'Study_in_india' %}"
+                class="inline-block mt-6 bg-primary text-white px-6 py-3 rounded-lg hover:bg-secondary transition">
+
+                Explore India
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="h-[50vh] bg-fixed bg-center bg-cover relative"
+    style="background-image:url('https://images.unsplash.com/photo-1505761671935-60b3a7427bad');">
+
+
+    <!-- dark overlay -->
+
+    <div class="absolute inset-0 bg-black/10"></div>
+
+
+</section>
+
+
+
+<!-- STUDY ABROAD INFO SECTION -->
+
+<section class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+            <!-- LEFT CONTENT -->
+            <div data-aos="fade-right">
+
+                <h2 class="text-3xl md:text-5xl font-bold text-primary mb-8 uppercase tracking-wide">
+                    Study Abroad
+                </h2>
+
+                <p class="text-gray-700 leading-relaxed text-justify text-[17px]">
+                    Studying and living abroad is a dream for many individuals. For those striving
+                    to achieve their ideal educational destination, we recognize the challenges in
+                    obtaining information regarding overseas education.
+                </p>
+
+                <p class="text-gray-700 leading-relaxed text-justify text-[17px] mt-5">
+                    We are here to provide assistance in realizing your aspirations of life abroad.
+                    Our services encompass the highest quality of education and guidance across
+                    various domains, including selecting the appropriate
+                    <span class="font-semibold text-black">
+                        UNIVERSITY AND COURSE SELECTION,
+                        VISA GUIDANCE,
+                        CAREER PLANNING
+                    </span>
+                    and
+                    <span class="font-semibold text-black">
+                        APPLICATION PROCESS.
+                    </span>
+                </p>
+
+                <p class="text-gray-700 leading-relaxed text-justify text-[17px] mt-5">
+                    We offer services such as Statement of Purpose editing, language training,
+                    visa processing, interview preparation, education
+                    <span class="font-semibold text-black">LOAN ASSISTANCE</span>,
+                    and
+                    <span class="font-semibold text-black">POST LANDING SERVICES</span>
+                    including organizing student accommodation support, among others.
+                </p>
+
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div data-aos="fade-left">
+
+                <img src="/static/images/about.jpeg" alt="Study Abroad"
+                    class="rounded-3xl shadow-2xl w-full h-full object-cover">
+
+            </div>
+
+        </div>
+
+
+
+        <section class="py-14 bg-white overflow-hidden">
+            <div class="slider">
+                <div class="slide-track">
+
+                    <!-- SET 1 -->
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/se.png" alt="Sweden">
+                        <h3>Sweden</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/lv.png" alt="Latvia">
+                        <h3>Latvia</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/fr.png" alt="France">
+                        <h3>France</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/mt.png" alt="Malta">
+                        <h3>Malta</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/au.png" alt="Australia">
+                        <h3>Australia</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/ie.png" alt="Ireland">
+                        <h3>Ireland</h3>
+                    </div>
+                    <div class="slide">
+                        <img src="https://flagcdn.com/w320/in.png" alt="India">
+                        <h3>India</h3>
+                    </div>
+
+                    <!-- SET 2 - DUPLICATE FOR INFINITE LOOP -->
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/se.png" alt="">
+                        <h3>Sweden</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/lv.png" alt="">
+                        <h3>Latvia</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/fr.png" alt="">
+                        <h3>France</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/mt.png" alt="">
+                        <h3>Malta</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/au.png" alt="">
+                        <h3>Australia</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/ie.png" alt="">
+                        <h3>Ireland</h3>
+                    </div>
+                    <div class="slide" aria-hidden="true">
+                        <img src="https://flagcdn.com/w320/in.png" alt="">
+                        <h3>India</h3>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .slider {
+                position: relative;
+                width: 100%;
+                overflow: hidden;
+                padding: 15px 0;
+            }
+
+            /* Left and right fade effect */
+            .slider::before,
+            .slider::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 60px;
+                z-index: 2;
+                pointer-events: none;
+            }
+
+            .slider::before {
+                left: 0;
+                background: linear-gradient(to right,
+                        #ffffff 0%,
+                        rgba(255, 255, 255, 0) 100%);
+            }
+
+            .slider::after {
+                right: 0;
+                background: linear-gradient(to left,
+                        #ffffff 0%,
+                        rgba(255, 255, 255, 0) 100%);
+            }
+
+            /* Continuous slow animation */
+            .slide-track {
+                display: flex;
+                width: max-content;
+                animation: scrollLoop 20s linear infinite;
+                will-change: transform;
+            }
+
+            /* Pause on hover */
+            .slider:hover .slide-track {
+                animation-play-state: paused;
+            }
+
+            .slide {
+                flex: 0 0 160px;
+                width: 160px;
+                text-align: center;
+                padding: 0 10px;
+            }
+
+            .slide img {
+                width: 85px;
+                height: 85px;
+                margin: 0 auto;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 4px solid #ffffff;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+                transition: transform 0.4s ease,
+                    box-shadow 0.4s ease;
+            }
+
+            .slide:hover img {
+                transform: scale(1.1);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+            }
+
+            .slide h3 {
+                margin-top: 12px;
+                font-size: 14px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #1f2937;
+            }
+
+            /* Infinite seamless loop */
+            @keyframes scrollLoop {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* Mobile responsive */
+            @media (max-width: 640px) {
+
+                .slider::before,
+                .slider::after {
+                    width: 36px;
+                }
+
+                .slide {
+                    flex: 0 0 120px;
+                    width: 120px;
+                    padding: 0 6px;
+                }
+
+                .slide img {
+                    width: 65px;
+                    height: 65px;
+                }
+
+                .slide h3 {
+                    font-size: 11px;
+                    letter-spacing: 0.5px;
+                    margin-top: 8px;
+                }
+            }
+
+            /* Accessibility */
+            @media (prefers-reduced-motion: reduce) {
+                .slide-track {
+                    animation: none;
+                }
+            }
+        </style>
+
+
+
+
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- SECTION -->
+<section class="animated-bg py-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- HEADING -->
+        <div class="text-center mb-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                Our Successful Graduates
+            </h2>
+
+            <p class="text-gray-100 mt-5 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                Students placed in top universities across India and abroad through our expert guidance and mentorship.
+            </p>
+        </div>
+
+        <!-- SWIPER -->
+        <div class="swiper graduateSwiper pb-16">
+
+            <div class="swiper-wrapper">
+
+                {% for g in graduates %}
+                <!-- CARD -->
+                <div class="swiper-slide">
+                    <div class="group bg-white backdrop-blur-xl border border-gray-100 
+                                rounded-3xl p-8 pt-10 text-center 
+                                shadow-md hover:shadow-2xl transition-all duration-500">
+
+                        <!-- AVATAR -->
+                        <div class="flex justify-center mb-6">
+                            <div class="p-[3px] rounded-full bg-gradient-to-tr from-blue-500 to-blue-300">
+                                <img src="{{ g.image.url }}" class="w-32 h-32 rounded-full object-cover object-top border-4 border-white 
+                                           transition-transform duration-300 group-hover:scale-110">
+                            </div>
+                        </div>
+
+                        <!-- CONTENT -->
+                        <h3 class="text-lg font-semibold text-gray-800">
+                            {{ g.name }}
+                        </h3>
+
+                        <p class="text-blue-600 text-sm mt-2 font-medium">
+                            {{ g.course }}
+                        </p>
+
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.university }}
+                        </p>
+
+                        {% if g.country %}
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.country }}
+                        </p>
+                        {% endif %}
+
+
+
+                    </div>
+                </div>
+                {% endfor %}
+
+
+
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="swiper-pagination !bottom-0"></div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<style>
+    .animated-bg {
+        position: relative;
+
+        /* Stronger blue ↔ pink palette */
+        background: linear-gradient(-105deg,
+                #2563eb,
+                /* deep blue */
+                #3b82f6,
+                /* primary blue */
+                #ec4899,
+                /* pink */
+                #f472b6
+                /* light pink */
+            );
+
+        background-size: 300% 300%;
+
+        /* Faster + sharper */
+        animation: gradientShift 4s linear infinite;
+    }
+
+    /* Faster motion */
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Stronger glow to match colors */
+    .animated-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background:
+            radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.35), transparent 45%),
+            radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.35), transparent 45%);
+
+        mix-blend-mode: screen;
+        pointer-events: none;
+    }
+</style>
+
+
+<!-- SWIPER INIT -->
+<script>
+    new Swiper(".graduateSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        speed: 800,
+        autoplay: {
+            delay: 2800,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+<section class="relative py-28 overflow-hidden">
+
+    <!-- BACKGROUND -->
+    <div class="absolute inset-0 bg-fixed bg-center bg-cover"
+        style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=60');">
+    </div>
+
+    <!-- OVERLAY -->
+    <div class="absolute inset-0 bg-black/80"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <!-- TITLE -->
+        <div class="text-center mb-20">
+            <h2 class="text-2xl md:text-4xl font-bold text-white">
+                What Our Students Say
+            </h2>
+
+            <p class="text-gray-300 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                Real stories and experiences shared by our successful students.
+            </p>
+        </div>
+
+        <!-- GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {% for t in testimonials %}
+
+            <!-- CARD -->
+            <div class="group">
+
+                <div class="
+                    bg-white backdrop-blur-xl
+                    border border-white/20
+                    rounded-3xl p-7
+                    shadow-xl
+                    transition-all duration-500 ease-in-out
+                    hover:rotate-0 hover:-translate-y-3 hover:shadow-2xl
+
+                    {% cycle '-rotate-2' 'rotate-2' '-rotate-1' %}
+                ">
+
+                    <!-- USER -->
+                    <div class="flex items-center gap-4 mb-5">
+
+                        {% if t.image %}
+                        <img src="{{ t.image.url }}" alt="{{ t.name }}"
+                            class="w-16 h-16 rounded-full object-cover border-2 border-white shadow-lg">
+                        {% else %}
+                        <div
+                            class="w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center text-gray-700 text-xl font-bold">
+                            {{ t.name|slice:":1" }}
+                        </div>
+                        {% endif %}
+
+                        <div>
+                            <h3 class="font-semibold text-lg text-gray-800">
+                                {{ t.name }}
+                            </h3>
+
+                            <p class="text-sm text-gray-500">
+                                {% if t.studied_at == 'Abroad' %}UK{% else %}{{ t.studied_at }}{% endif %}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- STARS -->
+                    <div class="flex text-yellow-400 mb-4 text-2xl">
+
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= t.rating %} ★ {% else %} ☆ {% endif %} {% endfor %} </div>
+
+                            <!-- FEEDBACK -->
+                            <p class="text-gray-700 leading-relaxed text-sm md:text-base">
+                                "{{ t.feedback }}"
+                            </p>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-span-full text-center text-white">
+                    No testimonials available.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+</section>
+
+
+
+
+<!-- CALL TO ACTION -->
+
+<section class="bg-primary py-20 text-center text-white">
+
+    <div class="max-w-4xl mx-auto px-6" data-aos="zoom-in">
+
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">
+
+            Start Your Global Education Journey Today
+
+        </h2>
+
+        <p class="text-sm text-blue-100 mb-8">
+
+            Speakabroad helps students discover universities, prepare language tests,
+            and secure admission across the world.
+
+        </p>
+
+        <a href="{% url 'contact' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+
+            Get Free Consultation
+
+        </a>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

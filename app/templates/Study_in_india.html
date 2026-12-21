@@ -1,0 +1,784 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="relative h-[50vh] flex items-center justify-center text-center text-white">
+
+    <img src="https://media.istockphoto.com/id/1382384282/photo/bangalore-or-bengaluru.jpg?s=612x612&w=0&k=20&c=6pxwL3JxNV2B_NZSLMZLhrSLqAbyCPlGuSZYKImpjKQ="
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 max-w-4xl px-6">
+
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 uppercase shine-text mt-10">
+            Study in India
+        </h1>
+
+        <p class="text-gray-200 mb-8">
+            <a href="/" class="text-white">Home</a>
+            <span> > Study in India</span>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT STUDY IN INDIA -->
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+            <img src="https://wallpapercat.com/w/full/8/7/f/32655-2880x1800-desktop-hd-india-background.jpg"
+                class="rounded-xl shadow-xl w-full h-[400px] md:h-[600px] object-cover">
+        </div>
+
+        <div>
+
+            <h2 class="text-3xl font-bold text-primary mb-6">
+                Study in India with Speakabroad
+            </h2>
+
+            <p class="text-gray-600 mb-6 text-justify">
+                India is one of the fastest-growing education hubs, offering world-class
+                universities, affordable tuition fees, and globally recognized degrees.
+                With diverse courses across engineering, medicine, management, and arts,
+                India provides excellent academic opportunities for students.
+            </p>
+
+            <p class="text-gray-600 mb-6 text-justify">
+                Speakabroad helps students choose the right institution, complete admissions,
+                and navigate the entire process smoothly. We ensure students get the best
+                academic exposure with strong career prospects.
+            </p>
+
+            <p class="text-gray-600 text-justify">
+                Begin your academic journey in India and build a strong foundation
+                for a successful future.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- TOP STUDY CITIES -->
+
+<section id="top-study-cities" class="city-stairs-section py-24 bg-fixed bg-center bg-cover relative">
+
+    <div class="absolute inset-0 bg-white"></div>
+
+    <div class="relative mx-auto px-6 max-w-7xl mx-auto">
+
+
+        <div class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-500">
+                Top Study Cities in India
+            </h2>
+
+        </div>
+
+        <div class="flex gap-6 overflow-x-auto pb-6 scroll-smooth">
+            {% for dest in destinations %}
+            <div class="city-stairs-card min-w-[280px] h-[420px] relative rounded-xl overflow-hidden shadow-xl group"
+                style="--stair-index: {{ forloop.counter0 }};">
+
+                {% if dest.image %}
+                <img src="{{ dest.image.url }}"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                {% else %}
+                <img src="{% static 'images/enterprice.avif' %}"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                {% endif %}
+
+                <div class="absolute inset-0 bg-black/40"></div>
+
+                <div class="absolute inset-0 flex flex-col justify-end p-6 text-white">
+
+                    <h3 class="text-2xl font-semibold mb-2">
+                        {{ dest.title }}
+                    </h3>
+
+                    <ul class="text-sm space-y-1">
+                        {% if dest.highlight1 %}<li>• {{ dest.highlight1 }}</li>{% endif %}
+                        {% if dest.highlight2 %}<li>• {{ dest.highlight2 }}</li>{% endif %}
+                        {% if dest.highlight3 %}<li>• {{ dest.highlight3 }}</li>{% endif %}
+                        {% if dest.highlight4 %}<li>• {{ dest.highlight4 }}</li>{% endif %}
+                        {% if dest.highlight5 %}<li>• {{ dest.highlight5 }}</li>{% endif %}
+                    </ul>
+
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-gray-600">No destinations available right now.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+    .city-stairs-card {
+        opacity: 1;
+        transform-origin: center bottom;
+    }
+
+    .city-stairs-section.is-visible .city-stairs-card {
+        animation: city-stairs-roll 2.8s ease-in-out infinite;
+        animation-delay: calc(var(--stair-index) * 110ms);
+    }
+
+    @keyframes city-stairs-roll {
+        0% {
+            transform: perspective(900px) translateY(0) rotateX(0) rotateZ(0) scale(1);
+        }
+
+        25% {
+            transform: perspective(900px) translateY(-18px) rotateX(8deg) rotateZ(2deg) scale(1.02);
+        }
+
+        50% {
+            transform: perspective(900px) translateY(0) rotateX(0) rotateZ(0) scale(1);
+        }
+
+        75% {
+            transform: perspective(900px) translateY(12px) rotateX(-6deg) rotateZ(-2deg) scale(0.99);
+        }
+
+        100% {
+            transform: perspective(900px) translateY(0) rotateX(0) rotateZ(0) scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .city-stairs-card,
+        .city-stairs-section.is-visible .city-stairs-card {
+            animation: none;
+            opacity: 1;
+            transform: none;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        const section = document.getElementById('top-study-cities');
+        if (!section) return;
+
+        if (!('IntersectionObserver' in window)) {
+            section.classList.add('is-visible');
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                section.classList.add('is-visible');
+                observer.disconnect();
+            }
+        }, { threshold: 0.15 });
+
+        observer.observe(section);
+    })();
+</script>
+
+
+
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- HEADING -->
+        <div class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-500">
+                Popular Courses
+            </h2>
+            <p class="text-gray-500 mt-3 max-w-xl">
+                Explore top programs chosen by students for global careers.
+            </p>
+        </div>
+
+        <!-- SCROLL CONTAINER -->
+        <div class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 hide-scrollbar"
+            data-aos="slide-left">
+
+            {% for c in courses %}
+            <div
+                class="flex-shrink-0 w-[280px] md:w-[320px] snap-start group relative rounded-3xl overflow-hidden shadow-lg">
+
+
+                <img src="{{ c.image.url }}" loading="lazy" alt="{{ c.Course_title }}"
+                    class="w-full h-[400px] object-cover transition duration-700 md:group-hover:scale-110">
+
+
+                <div class="absolute inset-0 bg-black/40 md:group-hover:bg-black/60 transition"></div>
+
+                <div class="absolute top-6 left-6 z-10">
+                    <h3 class="text-white text-xl font-semibold">
+                        {{ c.Course_title }}
+                    </h3>
+                </div>
+
+                <!-- Desktop Hover -->
+                <div class="absolute inset-0 hidden md:flex items-end p-6 opacity-0 translate-y-10
+                    group-hover:opacity-100 group-hover:translate-y-0 transition duration-500 z-10">
+
+                    <ul class="text-white text-sm space-y-2">
+
+                        {% if c.course1 %}<li>• {{ c.course1 }}</li>{% endif %}
+                        {% if c.course2 %}<li>• {{ c.course2 }}</li>{% endif %}
+                        {% if c.course3 %}<li>• {{ c.course3 }}</li>{% endif %}
+                        {% if c.course4 %}<li>• {{ c.course4 }}</li>{% endif %}
+                        {% if c.course5 %}<li>• {{ c.course5 }}</li>{% endif %}
+                        {% if c.course6 %}<li>• {{ c.course6 }}</li>{% endif %}
+                        {% if c.course7 %}<li>• {{ c.course7 }}</li>{% endif %}
+                        {% if c.course8 %}<li>• {{ c.course8 }}</li>{% endif %}
+                        {% if c.course9 %}<li>• {{ c.course9 }}</li>{% endif %}
+                        {% if c.course10 %}<li>• {{ c.course10 }}</li>{% endif %}
+                        {% if c.course11 %}<li>• {{ c.course11 }}</li>{% endif %}
+                        {% if c.course12 %}<li>• {{ c.course12 }}</li>{% endif %}
+
+                    </ul>
+                </div>
+
+                <!-- Mobile Always Visible -->
+                <div class="absolute bottom-0 left-0 right-0 md:hidden p-4 bg-black/40 z-10">
+                    <ul class="text-white text-xs space-y-1">
+
+                        {% if c.course1 %}<li>• {{ c.course1 }}</li>{% endif %}
+                        {% if c.course2 %}<li>• {{ c.course2 }}</li>{% endif %}
+                        {% if c.course3 %}<li>• {{ c.course3 }}</li>{% endif %}
+                        {% if c.course4 %}<li>• {{ c.course4 }}</li>{% endif %}
+                        {% if c.course5 %}<li>• {{ c.course5 }}</li>{% endif %}
+                        {% if c.course6 %}<li>• {{ c.course6 }}</li>{% endif %}
+                        {% if c.course7 %}<li>• {{ c.course7 }}</li>{% endif %}
+                        {% if c.course8 %}<li>• {{ c.course8 }}</li>{% endif %}
+                        {% if c.course9 %}<li>• {{ c.course9 }}</li>{% endif %}
+                        {% if c.course10 %}<li>• {{ c.course10 }}</li>{% endif %}
+                        {% if c.course11 %}<li>• {{ c.course11 }}</li>{% endif %}
+                        {% if c.course12 %}<li>• {{ c.course12 }}</li>{% endif %}
+
+                    </ul>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<section class="py-20 bg-gray-50">
+
+    <div class="max-w-6xl mx-auto px-6">
+
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-primary mb-12">
+            What We Offer
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- LEFT LIST -->
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Study Abroad Counselling</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>University & Course Selection Guidance</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Admission Application Assistance</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Student Visa Processing Support</span>
+                </li>
+            </ul>
+
+            <!-- RIGHT LIST -->
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Pre-Departure Orientation</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Career Counselling</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Study in India Admission Guidance</span>
+                </li>
+
+                <li class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Interview Preparation</span>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="py-24 bg-primary text-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+
+        <h2 class="text-2xl md:text-3xl font-bold mb-10">
+            Why Choose Speakabroad
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div>
+                <h3 class="font-semibold text-lg mb-2">Expert Guidance</h3>
+                <p class="text-sm text-blue-100">
+                    Professional counselling for choosing the right course and university.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-lg mb-2">End-to-End Support</h3>
+                <p class="text-sm text-blue-100">
+                    From admission to visa and pre-departure assistance.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-lg mb-2">Career Focused</h3>
+                <p class="text-sm text-blue-100">
+                    Helping students build strong global careers.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ENTRANCE EXAMS -->
+
+<section class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4">
+            Popular Entrance Exams
+        </h2>
+
+        <p class="text-gray-500 mb-14 max-w-2xl mx-auto text-xs">
+            Prepare for top Indian entrance exams required for higher education.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+            <!-- JEE -->
+
+            <div
+                class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+                <div
+                    class="w-14 h-14 mx-auto flex items-center justify-center rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+                    <i class="fa-solid fa-calculator text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    JEE
+                </h3>
+            </div>
+
+            <!-- NEET -->
+
+            <div
+                class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+                <div
+                    class="w-14 h-14 mx-auto flex items-center justify-center rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+                    <i class="fa-solid fa-user-doctor text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    NEET
+                </h3>
+            </div>
+
+            <!-- CAT -->
+
+            <div
+                class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+                <div
+                    class="w-14 h-14 mx-auto flex items-center justify-center rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+                    <i class="fa-solid fa-briefcase text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    CAT
+                </h3>
+            </div>
+
+            <!-- CUET -->
+
+            <div
+                class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+                <div
+                    class="w-14 h-14 mx-auto flex items-center justify-center rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+                    <i class="fa-solid fa-book text-blue-600 text-xl"></i>
+                </div>
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    CUET
+                </h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<section class="bg-white py-16 px-6 md:px-12 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Main Heading -->
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-10 text-center">
+            Benefits of Studying in India
+        </h2>
+
+        <div class="space-y-8">
+
+            <!-- Item -->
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    1. High-Quality Education System
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    India has a long and respected tradition in higher education. The country is home to many
+                    well-established universities, institutes of national importance, and specialized colleges that
+                    offer strong academic programs. Many institutions focus not only on theoretical knowledge but also
+                    on research, innovation, and practical learning. Students are encouraged to develop analytical
+                    thinking and problem-solving abilities that are valuable in today’s competitive job market.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    2. Affordable Tuition Fees and Living Costs
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    One of the biggest advantages of studying in India is the affordability of education. Compared to
+                    many international study destinations, tuition fees in Indian universities are relatively lower. In
+                    addition, the cost of accommodation, transportation, food, and other daily expenses is also
+                    manageable for most students. This allows students to receive quality education without facing
+                    excessive financial pressure.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    3. Wide Variety of Academic Programs
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    India offers an extensive range of academic programs across different fields. Students can choose
+                    from courses in engineering, medicine, pharmacy, management, computer science, biotechnology,
+                    humanities, and many other disciplines. Universities also provide specialized programs and
+                    interdisciplinary studies, allowing students to explore subjects that match their interests and
+                    career ambitions.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    4. Globally Recognized Degrees
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    Degrees awarded by many Indian universities are recognized internationally. Graduates from Indian
+                    institutions often pursue careers or higher education in different parts of the world. Several
+                    universities also collaborate with international institutions, creating opportunities for research
+                    partnerships, exchange programs, and global exposure.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    5. English as a Medium of Instruction
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    In most higher education institutions across India, English is used as the primary language of
+                    instruction. This makes it easier for both domestic and international students to understand course
+                    material and participate in academic discussions. Studying in an English-speaking academic
+                    environment also helps students strengthen their communication skills, which are essential for
+                    global careers.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    6. Cultural Diversity and Rich Heritage
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    India is known for its cultural diversity, with numerous languages, traditions, festivals, and
+                    cuisines. Students studying in India have the opportunity to interact with people from different
+                    cultural backgrounds and learn about a wide range of traditions and perspectives. This cultural
+                    exposure helps students develop open-mindedness, adaptability, and a broader global understanding.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    7. Rapidly Growing Economy and Industry Connections
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    India has one of the fastest-growing economies in the world. The country has strong industries in
+                    information technology, pharmaceuticals, manufacturing, healthcare, finance, and many other sectors.
+                    Many universities maintain connections with industries, allowing students to gain practical
+                    experience through internships, training programs, and industry projects.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    8. Opportunities for Research and Innovation
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    Indian universities and research institutions actively promote innovation and scientific research.
+                    Students interested in fields such as technology, healthcare, environmental science, and engineering
+                    can participate in research projects and academic collaborations. This environment encourages
+                    creativity and supports students who want to contribute to new ideas and discoveries.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold text-blue-700 mb-2">
+                    9. Scholarships and Financial Assistance
+                </h3>
+                <p class="text-gray-700 leading-relaxed text-justify">
+                    Various scholarships and financial assistance programs are available for students in India.
+                    Government initiatives, university scholarships, and private funding opportunities help students
+                    reduce the cost of education. These scholarships are often awarded based on academic performance,
+                    financial need, or specific fields of study.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<!-- SECTION -->
+<section class="animated-bg py-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- HEADING -->
+        <div class="text-center mb-20">
+            <h2 class="text-2xl md:text-4xl font-bold text-white tracking-tight">
+                Graduates from India, Placed Worldwide
+            </h2>
+
+        </div>
+
+        <!-- SWIPER -->
+        <div class="swiper graduateSwiper pb-16">
+
+            <div class="swiper-wrapper">
+
+                {% for g in graduates %}
+                <!-- CARD -->
+                <div class="swiper-slide">
+                    <div class="group bg-white backdrop-blur-xl border border-gray-100 
+                                rounded-3xl p-8 pt-10 text-center 
+                                shadow-md hover:shadow-2xl transition-all duration-500">
+
+                        <!-- AVATAR -->
+                        <div class="flex justify-center mb-6">
+                            <div class="p-[3px] rounded-full bg-gradient-to-tr from-blue-500 to-blue-300">
+                                <img src="{{ g.image.url }}" class="w-32 h-32 rounded-full object-cover object-top border-4 border-white 
+                                           transition-transform duration-300 group-hover:scale-110">
+                            </div>
+                        </div>
+
+                        <!-- CONTENT -->
+                        <h3 class="text-lg font-semibold text-gray-800">
+                            {{ g.name }}
+                        </h3>
+
+                        <p class="text-blue-600 text-sm mt-2 font-medium">
+                            {{ g.course }}
+                        </p>
+
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.university }}
+                        </p>
+
+                        {% if g.country %}
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.country }}
+                        </p>
+                        {% endif %}
+
+
+
+                    </div>
+                </div>
+                {% endfor %}
+
+
+
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="swiper-pagination !bottom-0"></div>
+        </div>
+
+
+    </div>
+</section>
+
+
+
+
+<style>
+    .animated-bg {
+        position: relative;
+
+        /* Stronger blue ↔ pink palette */
+        background: linear-gradient(-105deg,
+                #2563eb,
+                /* deep blue */
+                #3b82f6,
+                /* primary blue */
+                #ec4899,
+                /* pink */
+                #f472b6
+                /* light pink */
+            );
+
+        background-size: 300% 300%;
+
+        /* Faster + sharper */
+        animation: gradientShift 4s linear infinite;
+    }
+
+    /* Faster motion */
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Stronger glow to match colors */
+    .animated-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background:
+            radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.35), transparent 45%),
+            radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.35), transparent 45%);
+
+        mix-blend-mode: screen;
+        pointer-events: none;
+    }
+</style>
+
+
+<!-- SWIPER INIT -->
+<script>
+    new Swiper(".graduateSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        speed: 800,
+        autoplay: {
+            delay: 2800,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+        }
+    });
+</script>
+
+
+<!-- CTA -->
+
+<section class="bg-primary py-20 text-center text-white">
+
+    <div class="max-w-4xl mx-auto px-6">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Start Your Journey in India Today
+        </h2>
+
+        <p class="mb-8 text-blue-100">
+            Get expert guidance and secure admission to top Indian universities.
+        </p>
+
+        <a href="{% url 'contact' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+            Get Free Consultation
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

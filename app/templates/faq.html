@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="relative h-[45vh] flex items-center justify-center text-center text-white">
+
+    ```
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10">
+
+        <h1 class="text-4xl md:text-5xl font-bold uppercase">
+            FAQ
+        </h1>
+
+        <p class="text-gray-200 mt-4">
+            <a href="/" class="text-white">Home</a>
+            <span> > FAQ</span>
+        </p>
+
+    </div>
+    ```
+
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="py-24 bg-gray-50">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <h2 class="text-2xl md:text-3xl font-bold text-center text-primary mb-14">
+            Frequently Asked Questions
+        </h2>
+
+        <div class="space-y-6">
+
+            {% for faq in faqs %}
+            <!-- FAQ 1 -->
+
+            <div class="faq-item bg-white rounded-xl shadow">
+
+                <button
+                    class="faq-question w-full flex justify-between items-center p-6 text-left font-semibold text-lg">
+
+                    <span>{{ faq.question }}</span>
+
+                    <i class="fa-solid fa-chevron-down transition-transform"></i>
+
+                </button>
+
+                <div class="faq-answer hidden px-6 pb-6 text-gray-600">
+
+                    {{ faq.answer }}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="bg-primary py-20 text-center text-white">
+
+    <div class="max-w-4xl mx-auto px-6">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Still Have Questions?
+        </h2>
+
+        <p class="text-blue-100 mb-8">
+            Our team is ready to guide you through every step of your study abroad journey.
+        </p>
+
+        <a href="/contact"
+            class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+
+            Contact Us
+
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+
+    document.querySelectorAll(".faq-question").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector("i");
+
+            answer.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

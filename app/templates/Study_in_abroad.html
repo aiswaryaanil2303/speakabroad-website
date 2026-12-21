@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="relative h-[50vh] flex items-center justify-center text-center text-white">
+
+    <img src="https://media.cntraveler.com/photos/58de89946c3567139f9b6cca/master/pass/GettyImages-468366251.jpg"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 max-w-4xl px-6">
+
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 uppercase shine-text mt-10">
+            Study Abroad
+        </h1>
+
+        <p class="text-gray-200 mb-8">
+            <a href="/" class="text-white">Home</a>
+            <span>> Study Abroad</span>
+        </p>
+
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT STUDY ABROAD -->
+
+<section class="py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+
+            <img src="https://www.avanse.com/blogs/images/blogs-migration-73.jpg"
+                class="rounded-xl shadow-xl w-full h-[300px] md:h-[400px] object-cover">
+
+        </div>
+
+        <div>
+
+            <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">
+                Study Abroad with Speakabroad
+            </h2>
+
+            <p class="text-gray-600 mb-6 text-justify">
+
+                Speakabroad is a trusted education consultancy dedicated to helping students
+                turn their dreams of international education into reality. Since 2014,
+                we have supported aspiring learners at every stage of their journey —
+                from selecting the right course and university to exam preparation,
+                documentation guidance, and visa assistance.
+
+            </p>
+
+            <p class="text-gray-600 mb-6 text-justify">
+
+                Our goal is to help each student achieve their global academic ambitions
+                through expert counselling, personalized support, and a seamless admission
+                process. We ensure every student is fully prepared for a successful future abroad.
+
+            </p>
+
+            <p class="text-gray-600 text-justify">
+
+                With Speakabroad, you don’t just apply to universities —
+                you build a clear pathway toward a brighter, borderless future.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- STUDY DESTINATIONS -->
+
+
+<section id="countries" class="py-24 bg-fixed bg-center bg-cover relative">
+
+    <div class="absolute inset-0 bg-white"></div>
+
+    <div class="max-w-7xl  relative mx-auto px-6">
+
+        <h2 class="text-2xl md:text-3xl text-center font-bold text-primary mb-16">
+            Popular Study Destinations
+        </h2>
+
+        <div class="swiper destinationSwiper">
+            <div class="swiper-wrapper">
+                {% for dest in destinations %}
+                <div class="swiper-slide h-auto">
+                    <div class="h-[420px] relative rounded-xl overflow-hidden shadow-xl group">
+
+                        {% if dest.image %}
+                        <img src="{{ dest.image.url }}" alt="{{ dest.title }}"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        {% else %}
+                        <img src="{% static 'images/enterprice.avif' %}" alt="{{ dest.title }}"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        {% endif %}
+
+                        <div class="absolute inset-0 bg-black/40"></div>
+
+                        <div class="absolute inset-0 flex flex-col justify-end p-6 text-white">
+
+                            <h3 class="text-2xl font-semibold mb-2">
+                                {{ dest.title }}
+                            </h3>
+
+                            <ul class="text-sm space-y-1">
+                                {% if dest.highlight1 %}<li>• {{ dest.highlight1 }}</li>{% endif %}
+                                {% if dest.highlight2 %}<li>• {{ dest.highlight2 }}</li>{% endif %}
+                                {% if dest.highlight3 %}<li>• {{ dest.highlight3 }}</li>{% endif %}
+                                {% if dest.highlight4 %}<li>• {{ dest.highlight4 }}</li>{% endif %}
+                                {% if dest.highlight5 %}<li>• {{ dest.highlight5 }}</li>{% endif %}
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-gray-600">No destinations available right now.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <!-- Heading -->
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-4">
+            Accepted Language Tests
+        </h2>
+
+        <p class="text-gray-500 mb-16 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            We prepare students for internationally recognized language
+            proficiency exams required for studying abroad.
+        </p>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-8">
+
+            {% for l in languages %}
+            <div class="group relative ">
+
+
+                <!-- Image -->
+                <div class="relative z-10 flex items-center justify-center h-28">
+                    <img src="{{ l.image.url }}" alt="language test" class="max-h-60 object-contain transition duration-300 
+                     ">
+                </div>
+
+
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+<section class="bg-white py-16 px-6 md:px-12 lg:px-20">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Heading -->
+        <div class="text-center mb-16">
+
+            <h2 class="text-3xl md:text-5xl font-bold text-blue-600 mb-5">
+                What We Offer
+            </h2>
+
+
+
+        </div>
+
+        <!-- Services -->
+        <div class="space-y-10">
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Career Planning
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Receive personalized career counseling designed to help you identify the
+                    best academic pathway based on your strengths, interests, and long-term
+                    professional goals. Our experts guide you in making informed decisions
+                    for a successful future.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    University & Course Selection
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Get expert assistance in choosing the right universities and programs
+                    that align with your academic background, career ambitions, financial
+                    plans, and preferred study destination. We help you compare options
+                    and select the best fit for your future.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Education Loan Assistance
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    We provide guidance and support in securing education loans through
+                    trusted financial institutions. From understanding eligibility criteria
+                    to preparing documentation, we simplify the entire loan process for
+                    students and parents.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Application & Documentation Support
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Our team offers complete assistance with university applications,
+                    SOPs, LORs, and documentation to ensure accurate submissions within
+                    deadlines. We help maximize your chances of admission with a smooth
+                    and organized application process.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Visa Guidance & Processing
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Receive professional support throughout the student visa process,
+                    including document verification, interview preparation, and
+                    application filing. We ensure every step is handled carefully
+                    for a hassle-free visa approval experience.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div class="border-b border-gray-200 pb-8">
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Pre-Departure Orientation
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Prepare confidently for your international journey with our
+                    pre-departure sessions. We provide essential information about
+                    travel, accommodation, cultural adaptation, safety tips, and
+                    student life abroad to help you settle comfortably.
+                </p>
+
+            </div>
+
+            <!-- Item -->
+            <div>
+
+                <h3 class="text-2xl font-semibold text-blue-700 mb-4">
+                    Post-Arrival Support Services
+                </h3>
+
+                <p class="text-gray-700 leading-relaxed text-justify mb-8 text-lg">
+                    Our support continues even after you reach your destination.
+                    From accommodation assistance and airport pickup arrangements
+                    to helping you adapt to your new environment, we ensure a smooth
+                    transition into your student life abroad.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION -->
+<section class="animated-bg py-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- HEADING -->
+        <div class="text-center mb-20">
+            <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                Students Graduated Abroad
+            </h2>
+
+
+        </div>
+
+        <!-- SWIPER -->
+        <div class="swiper graduateSwiper pb-16">
+
+            <div class="swiper-wrapper">
+
+                {% for g in graduates %}
+                <!-- CARD -->
+                <div class="swiper-slide">
+                    <div class="group bg-white backdrop-blur-xl border border-gray-100 
+                                rounded-3xl p-8 pt-10 text-center 
+                                shadow-md hover:shadow-2xl transition-all duration-500">
+
+                        <!-- AVATAR -->
+                        <div class="flex justify-center mb-6">
+                            <div class="p-[3px] rounded-full bg-gradient-to-tr from-blue-500 to-blue-300">
+                                <img src="{{ g.image.url }}" class="w-32 h-32 rounded-full object-cover object-top border-4 border-white 
+                                           transition-transform duration-300 group-hover:scale-110">
+                            </div>
+                        </div>
+
+                        <!-- CONTENT -->
+                        <h3 class="text-lg font-semibold text-gray-800">
+                            {{ g.name }}
+                        </h3>
+
+                        <p class="text-blue-600 text-sm mt-2 font-medium">
+                            {{ g.course }}
+                        </p>
+
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.university }}
+                        </p>
+
+                        {% if g.country %}
+                        <p class="text-gray-500 text-sm mt-1">
+                            {{ g.country }}
+                        </p>
+                        {% endif %}
+
+
+
+                    </div>
+                </div>
+                {% endfor %}
+
+
+
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="swiper-pagination !bottom-0"></div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<style>
+    .animated-bg {
+        position: relative;
+
+        /* Stronger blue ↔ pink palette */
+        background: linear-gradient(-105deg,
+                #2563eb,
+                /* deep blue */
+                #3b82f6,
+                /* primary blue */
+                #ec4899,
+                /* pink */
+                #f472b6
+                /* light pink */
+            );
+
+        background-size: 300% 300%;
+
+        /* Faster + sharper */
+        animation: gradientShift 4s linear infinite;
+    }
+
+    /* Faster motion */
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Stronger glow to match colors */
+    .animated-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        background:
+            radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.35), transparent 45%),
+            radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.35), transparent 45%);
+
+        mix-blend-mode: screen;
+        pointer-events: none;
+    }
+</style>
+
+
+<!-- SWIPER INIT -->
+<script>
+    const destinationCarousel = document.querySelector(".destinationSwiper");
+    if (destinationCarousel && destinationCarousel.querySelector(".swiper-slide")) {
+        new Swiper(destinationCarousel, {
+            effect: "coverflow",
+            centeredSlides: true,
+            slidesPerView: 1.15,
+            spaceBetween: 24,
+            speed: 900,
+            grabCursor: true,
+            rewind: true,
+            mousewheel: {
+                forceToAxis: true,
+                releaseOnEdges: true,
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 0,
+                depth: 160,
+                modifier: 1.2,
+                slideShadows: false,
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+    }
+
+    new Swiper(".graduateSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        speed: 800,
+        autoplay: {
+            delay: 2800,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+        },
+        breakpoints: {
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+        }
+    });
+</script>
+
+
+<!-- CTA -->
+
+<section class="bg-primary py-20 text-center text-white">
+
+    <div class="max-w-4xl mx-auto px-6">
+
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">
+            Start Your Study Abroad Journey Today
+        </h2>
+
+        <p class="mb-8 text-blue-100">
+            Get expert guidance from Speakabroad and secure admission to top international universities.
+        </p>
+
+        <a href="{% url 'contact' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+
+            Get Free Consultation
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

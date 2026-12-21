@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO -->
+
+<section class="relative h-[50vh] flex items-center justify-center text-center text-white">
+
+
+    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
+        class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <div class="relative z-10 max-w-4xl px-6">
+
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 uppercase shine-text">
+            About Us
+        </h1>
+
+        <p class="text-gray-200">
+            <a href="/" class="text-white">Home</a>
+            <span> > About</span>
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="py-20 bg-white">
+
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+
+            <img src="https://www.royalcaribbean.com/media-assets/pmc/content/dam/shore-x/paris-le-havre-leh/lh17-paris-sightseeing-without-lunch/stock-photo-skyline-of-paris-with-eiffel-tower-at-sunset-in-paris-france-eiffel-tower-is-one-of-the-most-752725282.jpg?w=1920"
+                class="rounded-xl w-full h-[350px] md:h-[450px] object-cover" data-aos="flip-right">
+
+        </div>
+
+        <div data-aos="flip-left">
+
+            <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">
+                Who We Are
+            </h2>
+
+            <p class="text-gray-600 mb-6 text-justify">
+
+                Speakabroad is a trusted education consultancy dedicated to helping students turn their dreams of
+                international education into reality. Since 2014, we have supported aspiring learners at every stage of
+                their journey — from selecting the right course and university to exam preparation, documentation
+                guidance, and visa assistance.
+
+            </p>
+
+            <p class="text-gray-600 mb-6 text-justify">
+
+                Our goal is to help each student achieve their global academic ambitions through expert counselling,
+                personalized support, and a seamless admission process.
+
+            </p>
+
+            <p class="text-gray-600 text-justify">
+
+                At Speakabroad, we inspire students to pursue their aspirations with clarity, confidence, and
+                determination. With professional expertise and genuine care at every step, we ensure you are fully
+                prepared for a successful future abroad.
+
+            </p>
+
+            <p class="text-gray-600 text-justify">
+
+                We understand that studying abroad is more than an academic decision — it is a life-changing experience.
+                That’s why we focus on careful planning, informed choices, and honest guidance tailored to your
+                strengths and interests.
+            </p>
+
+            <p class="text-gray-600 text-justify">
+                Our experienced team stays updated with global education trends, admission requirements, and visa
+                regulations to provide accurate and reliable advice. From your first counselling session to your
+                departure and beyond, we remain committed to your success.
+                With Speakabroad, you don’t just apply to universities — you build a clear pathway toward a brighter,
+                borderless future.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<section class="py-24 bg-gradient-to-b from-white to-sky-200/60 ">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- IMAGE -->
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-gradient-to-tr from-blue-500/20 to-pink-500/20 rounded-3xl blur-xl">
+                </div>
+
+                <div class="relative overflow-hidden rounded-3xl shadow-xl">
+                    <img src="{{ ceo.image.url }}"
+                        class="w-full h-[420px] object-cover transition duration-700 group-hover:scale-110">
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div>
+                <span class="inline-block text-sm font-semibold text-white bg-green-500 px-4 py-1 rounded-full mb-4">
+                    CEO
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Shan sainulabdheen
+                </h2>
+
+                <p class="text-gray-600 leading-relaxed mb-2 text-justify">
+                    My mission is to lead with purpose and ensure that every student is empowered to pursue global
+                    education with clarity and confidence. We are committed to delivering reliable, personalized
+                    guidance that aligns each student’s ambitions with the right international opportunities.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed mb-2 text-justify">
+                    By upholding the highest standards of integrity, transparency, and excellence, we strive to create a
+                    system where aspirations are transformed into achievements. Our focus is not only on helping
+                    students reach universities abroad, but on preparing them to succeed, adapt, and thrive in a global
+                    environment.
+                </p>
+
+                <!-- STATS / EXTRA -->
+                <div class="flex gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">10+</h3>
+                        <p class="text-sm text-gray-500">Years Experience</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">500+</h3>
+                        <p class="text-sm text-gray-500">Students Guided</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<section class="py-24 bg-gradient-to-b from-sky-200/60 to-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- IMAGE -->
+            <div class="relative group md:order-2">
+                <div class="absolute -inset-4 bg-gradient-to-tr from-pink-500/20 to-blue-500/20 rounded-3xl blur-xl">
+                </div>
+
+                <div class="relative overflow-hidden rounded-3xl shadow-xl ">
+                    <img src="{{ coo.image.url }}"
+                        class="w-full h-[420px] object-cover transition duration-700 group-hover:scale-110">
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="md:order-1">
+                <span class="inline-block text-sm font-semibold text-white bg-green-500 px-4 py-1 rounded-full mb-4">
+                    COO
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Shahana .S
+                </h2>
+
+                <p class="text-gray-600 leading-relaxed mb-2 text-justify">
+                    We envision a future in which every student aspiring to study abroad possesses the clarity, courage,
+                    and support necessary to achieve their objectives. Our goal is to assist aspirants in navigating
+                    past uncertainty and taking decisive steps toward global education.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed mb-6 text-justify"> By offering transparent guidance and
+                    practical direction,
+                    we aim to develop individuals who are not
+                    only academically prepared but also adaptable, independent, and equipped to succeed in an
+                    international environment. We believe every dream deserves an appropriate pathway-and we strive to
+                    help students identify theirs.</p>
+
+                <!-- FEATURES -->
+                <ul class="space-y-3 text-gray-600">
+                    <li>✔ Streamlined admission workflows</li>
+                    <li>✔ Strong university partnerships</li>
+                    <li>✔ End-to-end student support system</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <!-- Heading -->
+        <h2 class="text-2xl md:text-3xl font-bold text-blue-500 mb-4">
+            Accepted Language Tests
+        </h2>
+
+        <p class="text-gray-500 mb-16 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            We prepare students for internationally recognized language
+            proficiency exams required for studying abroad.
+        </p>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-8">
+
+            {% for l in languages %}
+            <div class="group relative ">
+
+
+                <!-- Image -->
+                <div class="relative z-10 flex items-center justify-center h-28">
+                    <img src="{{ l.image.url }}" alt="language test" class="max-h-60 object-contain transition duration-300 
+                     ">
+                </div>
+
+
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="py-20 bg-primary text-white">
+
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+
+        <h2 class="text-2xl md:text-3xl font-bold mb-14">
+            Why Choose Speakabroad
+        </h2>
+
+        <div class="grid md:grid-cols-4 grid-cols-2 gap-10" data-aos="fade-right">
+
+            <!-- Expert Counselling -->
+
+            <div class="p-6 rounded-lg hover:bg-white/10 transition">
+
+                <i class="fa-solid fa-user-graduate text-4xl mb-4"></i>
+
+                <h3 class="font-semibold text-lg">
+                    Expert Counselling
+                </h3>
+
+            </div>
+
+            <!-- Global Universities -->
+
+            <div class="p-6 rounded-lg hover:bg-white/10 transition">
+
+                <i class="fa-solid fa-globe text-4xl mb-4"></i>
+
+                <h3 class="font-semibold text-lg">
+                    Global Universities
+                </h3>
+
+            </div>
+
+            <!-- Documentation Support -->
+
+            <div class="p-6 rounded-lg hover:bg-white/10 transition">
+
+                <i class="fa-solid fa-file text-4xl mb-4"></i>
+
+                <h3 class="font-semibold text-lg">
+                    Documentation Support
+                </h3>
+
+            </div>
+
+            <!-- Visa Assistance -->
+
+            <div class="p-6 rounded-lg hover:bg-white/10 transition">
+
+                <i class="fa-solid fa-passport text-4xl mb-4"></i>
+
+                <h3 class="font-semibold text-lg">
+                    Visa Assistance
+                </h3>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- EXPERIENCE OUR OFFICE SPACES -->
+<section class="py-24 bg-slate-50 relative overflow-hidden" id="office-spaces">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <!-- Modern Badge -->
+        <div data-aos="fade-down" class="mb-3">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase shadow-sm">
+                <i class="fa-solid fa-building text-sm"></i>
+                Our Workspaces
+            </span>
+        </div>
+
+        <!-- Section Title -->
+        <h2 class="text-3xl md:text-5xl font-extrabold text-primary tracking-tight mb-4" data-aos="fade-up">
+            Experience Our Office Spaces
+        </h2>
+
+        <!-- Accent Line -->
+        <div class="w-20 h-1 bg-primary mx-auto mb-14 rounded-full" data-aos="fade-up" data-aos-delay="100"></div>
+
+        <!-- Office Images Grid -->
+        {% if office_spaces %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for space in office_spaces %}
+            <div class="office-card group relative bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer border border-gray-100"
+                style="height: 350px;"
+                onclick="openOfficeModal('{{ space.image.url }}')">
+
+                <!-- Image Aspect Ratio Box (Uniform 350px Height & Full Cover Fill) -->
+                <div class="relative w-full h-full overflow-hidden bg-gray-100" style="height: 350px;">
+                    <img src="{{ space.image.url }}" alt="SpeakAbroad Office Space"
+                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                        style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+                        loading="lazy">
+
+                    <!-- Modern Gradient Hover Overlay -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <!-- Preview Icon Pill -->
+                        <div
+                            class="w-14 h-14 rounded-full bg-white/95 text-primary flex items-center justify-center shadow-2xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fa-solid fa-expand text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Placeholder / Empty State when admin hasn't uploaded images yet -->
+        <div class="bg-white rounded-2xl p-12 py-6 max-w-xl mx-auto shadow-sm" data-aos="fade-up">
+            <div
+                class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-images"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Office Spaces Coming Soon</h3>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- MODERN MODAL / LIGHTBOX VIEW -->
+    <div id="officeModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-opacity duration-300 opacity-0"
+        onclick="closeOfficeModal(event)">
+
+        <!-- Close Button -->
+        <button type="button"
+            class="absolute top-6 right-6 text-white/80 hover:text-white text-2xl z-20 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/25 transition shadow-lg"
+            onclick="closeOfficeModalDirect()" aria-label="Close image modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Modal Image Container -->
+        <div class="relative max-w-5xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
+            <img id="officeModalImg" src="" alt="Office Space Large Preview"
+                class="max-w-full max-h-[85vh] rounded-xl object-contain shadow-2xl transition-transform duration-300 scale-95">
+        </div>
+    </div>
+</section>
+
+<style>
+    .office-card {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        height: 350px !important;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+
+    .office-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.22);
+    }
+</style>
+
+<script>
+    function openOfficeModal(imageUrl) {
+        const modal = document.getElementById('officeModal');
+        const img = document.getElementById('officeModalImg');
+        img.src = imageUrl;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            img.classList.remove('scale-95');
+            img.classList.add('scale-100');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeOfficeModalDirect() {
+        const modal = document.getElementById('officeModal');
+        const img = document.getElementById('officeModalImg');
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        img.classList.remove('scale-100');
+        img.classList.add('scale-95');
+        setTimeout(() => {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            img.src = '';
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }
+
+    function closeOfficeModal(event) {
+        if (event.target.id === 'officeModal') {
+            closeOfficeModalDirect();
+        }
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('officeModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                closeOfficeModalDirect();
+            }
+        }
+    });
+</script>
+
+
+
+
+
+
+<!-- LANGUAGE TESTS -->
+
+<section class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4">
+            Accepted Language Tests
+        </h2>
+
+        <p class="text-gray-500 mb-14 max-w-2xl mx-auto text-xs">
+            We prepare students for internationally recognized language
+            proficiency exams required for studying abroad.
+        </p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+            <!-- IELTS -->
+            <div class="group bg-white p-8 rounded-xl shadow-sm 
+                hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+
+                <div class="w-14 h-14 mx-auto flex items-center justify-center 
+                    rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+
+                    <i class="fa-solid fa-graduation-cap text-blue-600 text-xl 
+                        group-hover:text-blue-500"></i>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    IELTS
+                </h3>
+
+            </div>
+
+            <!-- PTE -->
+            <div class="group bg-white p-8 rounded-xl shadow-sm 
+                hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+
+                <div class="w-14 h-14 mx-auto flex items-center justify-center 
+                    rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+
+                    <i class="fa-solid fa-language text-blue-600 text-xl 
+                        group-hover:text-blue-500"></i>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    PTE
+                </h3>
+
+            </div>
+
+            <!-- TOEFL -->
+            <div class="group bg-white p-8 rounded-xl shadow-sm 
+                hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+
+                <div class="w-14 h-14 mx-auto flex items-center justify-center 
+                    rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+
+                    <i class="fa-solid fa-book-open text-blue-600 text-xl 
+                        group-hover:text-blue-500"></i>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    TOEFL
+                </h3>
+
+            </div>
+
+            <!-- Duolingo -->
+            <div class="group bg-white p-8 rounded-xl shadow-sm 
+                hover:shadow-xl hover:-translate-y-2 transition duration-300 hover:bg-blue-500">
+
+                <div class="w-14 h-14 mx-auto flex items-center justify-center 
+                    rounded-full bg-blue-100 group-hover:bg-white transition mb-4">
+
+                    <i class="fa-solid fa-globe text-blue-600 text-xl 
+                        group-hover:text-blue-500"></i>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-800 group-hover:text-white">
+                    Duolingo
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="bg-primary py-20 text-center text-white">
+
+
+    <div class="max-w-4xl mx-auto px-6">
+
+        <h2 class="text-3xl font-bold mb-6">
+            Start Your Study Abroad Journey Today
+        </h2>
+
+        <p class="mb-8 text-blue-100">
+            Get expert guidance from Speakabroad and secure admission to top international universities.
+        </p>
+
+        <a href="{% url 'contact' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+            Get Free Consultation
+        </a>
+
+    </div>
+
+
+</section>
+
+{% endblock %}

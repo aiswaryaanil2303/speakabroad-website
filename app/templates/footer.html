@@ -1,0 +1,92 @@
+{% load static %}
+<footer class="bg-dark text-white">
+
+    <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
+
+
+        <!-- Logo -->
+
+        <!-- <div>
+
+            <img src="{% static 'images/logo.png' %}" class="h-12 mb-4">
+
+            <p class="text-gray-400">
+                Your language. Your journey. Study abroad with the best guidance.
+            </p>
+
+        </div> -->
+
+
+        <!-- Links -->
+
+        <div>
+
+            <h3 class="font-semibold mb-4">Quick Links</h3>
+
+            <ul class="space-y-2 text-gray-400">
+
+                <li><a href="{% url 'home' %}" class="hover:text-white">Home</a></li>
+
+                <li><a href="{% url 'about' %}" class="hover:text-white">About</a></li>
+
+                <li><a href="{% url 'Study_in_india' %}" class="hover:text-white">Study in India</a></li>
+
+                <li><a href="{% url 'Study_in_abroad' %}" class="hover:text-white">Study Abroad</a></li>
+
+                <li><a href="{% url 'blog' %}" class="hover:text-white">Blog & Articles</a></li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Social -->
+
+        <div>
+
+            <h3 class="font-semibold mb-4">Follow Us</h3>
+
+            <div class="flex space-x-4 text-xl">
+
+                <a href="https://www.facebook.com/profile.php?id=61576935115813" target="_blank" rel="noopener noreferrer" class="hover:text-secondary" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+
+                <a href="https://www.instagram.com/speak.abroad?utm_source=qr&xtok=MTlkNHY3N3plajQ1dA==" target="_blank" rel="noopener noreferrer" class="hover:text-secondary" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="https://lnkd.in/p/gYng_JqF" target="_blank" rel="noopener noreferrer" class="hover:text-secondary" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+                <a href="#" class="hover:text-secondary">
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="border-t border-gray-700 text-center py-4 text-gray-400">
+
+        © {% now "Y" %} Speakabroad. All Rights Reserved.
+
+    </div>
+
+
+    <div class="border-t border-gray-700 text-center pt-4 pb-16 text-gray-400">
+
+        <a href="https://www.inspirezesttechnologies.com/"
+            class="inline-block hover:text-light transform transition duration-300 hover:scale-110">
+
+            Developed By InspireZest Technologies Pvt Ltd
+
+        </a>
+
+    </div>
+
+</footer>

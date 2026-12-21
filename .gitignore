@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+speakabroad/settings_local.py
+.env
+staticfiles/
+staticfiles_build/
+.vercel/
+.DS_Store
+Thumbs.db
