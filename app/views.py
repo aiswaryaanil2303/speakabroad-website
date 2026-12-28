@@ -109,6 +109,26 @@ def Study_in_india(request):
 
 
 def Study_in_abroad(request):
+    course_fields = (
+        'image',
+        'Course_title',
+        'course1',
+        'course2',
+        'course3',
+        'course4',
+        'course5',
+        'course6',
+        'course7',
+        'course8',
+        'course9',
+        'course10',
+        'course11',
+        'course12',
+    )
+    abroad_courses = Courses.objects.filter(country='Abroad').only(*course_fields)
+    if not abroad_courses.exists():
+        abroad_courses = Courses.objects.only(*course_fields)
+
     context = {
         'languages': Language_courses.objects.only('image'),
 
@@ -135,24 +155,7 @@ def Study_in_abroad(request):
             'highlight5'
         ),
 
-        'courses': Courses.objects.filter(
-            country='Abroad'
-        ).only(
-            'image',
-            'Course_title',
-            'course1',
-            'course2',
-            'course3',
-            'course4',
-            'course5',
-            'course6',
-            'course7',
-            'course8',
-            'course9',
-            'course10',
-            'course11',
-            'course12'
-        ),
+        'courses': abroad_courses,
         'universities': University.objects.filter(
             country='Abroad'),
     }

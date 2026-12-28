@@ -176,6 +176,91 @@
 
 
 
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- HEADING -->
+        <div class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-blue-500">
+                Popular Courses
+            </h2>
+            <p class="text-gray-500 mt-3 max-w-xl">
+                Explore top programs chosen by students for global careers.
+            </p>
+        </div>
+
+        <!-- SCROLL CONTAINER -->
+        <div class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 hide-scrollbar"
+            data-aos="slide-left">
+
+            {% for c in courses %}
+            <div
+                class="flex-shrink-0 w-[280px] md:w-[320px] snap-start group relative rounded-3xl overflow-hidden shadow-lg">
+
+
+                <img src="{{ c.image.url }}" loading="lazy" alt="{{ c.Course_title }}"
+                    class="w-full h-[400px] object-cover transition duration-700 md:group-hover:scale-110">
+
+
+                <div class="absolute inset-0 bg-black/40 md:group-hover:bg-black/60 transition"></div>
+
+                <div class="absolute top-6 left-6 z-10">
+                    <h3 class="text-white text-xl font-semibold">
+                        {{ c.Course_title }}
+                    </h3>
+                </div>
+
+                <!-- Desktop Hover -->
+                <div class="absolute inset-0 hidden md:flex items-end p-6 opacity-0 translate-y-10
+                    group-hover:opacity-100 group-hover:translate-y-0 transition duration-500 z-10">
+
+                    <ul class="text-white text-sm space-y-2">
+
+                        {% if c.course1 %}<li>• {{ c.course1 }}</li>{% endif %}
+                        {% if c.course2 %}<li>• {{ c.course2 }}</li>{% endif %}
+                        {% if c.course3 %}<li>• {{ c.course3 }}</li>{% endif %}
+                        {% if c.course4 %}<li>• {{ c.course4 }}</li>{% endif %}
+                        {% if c.course5 %}<li>• {{ c.course5 }}</li>{% endif %}
+                        {% if c.course6 %}<li>• {{ c.course6 }}</li>{% endif %}
+                        {% if c.course7 %}<li>• {{ c.course7 }}</li>{% endif %}
+                        {% if c.course8 %}<li>• {{ c.course8 }}</li>{% endif %}
+                        {% if c.course9 %}<li>• {{ c.course9 }}</li>{% endif %}
+                        {% if c.course10 %}<li>• {{ c.course10 }}</li>{% endif %}
+                        {% if c.course11 %}<li>• {{ c.course11 }}</li>{% endif %}
+                        {% if c.course12 %}<li>• {{ c.course12 }}</li>{% endif %}
+
+                    </ul>
+                </div>
+
+                <!-- Mobile Always Visible -->
+                <div class="absolute bottom-0 left-0 right-0 md:hidden p-4 bg-black/40 z-10">
+                    <ul class="text-white text-xs space-y-1">
+
+                        {% if c.course1 %}<li>• {{ c.course1 }}</li>{% endif %}
+                        {% if c.course2 %}<li>• {{ c.course2 }}</li>{% endif %}
+                        {% if c.course3 %}<li>• {{ c.course3 }}</li>{% endif %}
+                        {% if c.course4 %}<li>• {{ c.course4 }}</li>{% endif %}
+                        {% if c.course5 %}<li>• {{ c.course5 }}</li>{% endif %}
+                        {% if c.course6 %}<li>• {{ c.course6 }}</li>{% endif %}
+                        {% if c.course7 %}<li>• {{ c.course7 }}</li>{% endif %}
+                        {% if c.course8 %}<li>• {{ c.course8 }}</li>{% endif %}
+                        {% if c.course9 %}<li>• {{ c.course9 }}</li>{% endif %}
+                        {% if c.course10 %}<li>• {{ c.course10 }}</li>{% endif %}
+                        {% if c.course11 %}<li>• {{ c.course11 }}</li>{% endif %}
+                        {% if c.course12 %}<li>• {{ c.course12 }}</li>{% endif %}
+
+                    </ul>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+
 
 
 
